@@ -17,10 +17,11 @@ short_description: CPU FastAPI object detection service with torchvision
 - **What this project does:** Full-stack CPU-based object detection service using FastAPI + `torchvision` (`fasterrcnn_mobilenet_v3_large_fpn`) on the backend and React + Vite + Tailwind CSS (`Vision Lab`) on the frontend.
 - **Why it is built this way:** Uses free, open-source tools, CPU-only PyTorch wheels, containerization, automated CI, Prometheus/Grafana observability, and Terraform IaC.
 
-> **[PLACEHOLDER: Measured Summary]**
-> - Average CPU inference time: `<!-- e.g., XXX ms on sample image -->`
-> - Container image size: `<!-- e.g., XXX MB -->`
-> - Test suite result: `<!-- e.g., 6 passed in YY.YYs -->`
+> **Measured Summary (Local CPU Verification)**
+> - Average CPU inference time (3 sample images): `1,970.75 ms` (`dog.jpg`: `1,204.67 ms`, `cat.jpg`: `1,868.57 ms`, `street.jpg`: `2,839.00 ms`)
+> - Container image size: `<!-- Pending local docker images measurement -->`
+> - Test suite result: `6 passed in 13.53s` (`python -m pytest -v`)
+> - Frontend production build (`npm run build`): `486 modules transformed, built in 12.49s`
 
 ---
 
@@ -74,7 +75,16 @@ python -m uvicorn app.main:app --reload
 python -m pip install pytest httpx
 python -m pytest -v
 ```
-> **[PLACEHOLDER: Insert `pytest` terminal output or screenshot here]**
+```text
+tests/test_app.py::test_health PASSED                                    [ 16%]
+tests/test_app.py::test_detect_valid_image PASSED                        [ 33%]
+tests/test_app.py::test_detect_invalid_file PASSED                       [ 50%]
+tests/test_app.py::test_detect_unsupported_image_format PASSED           [ 66%]
+tests/test_app.py::test_detect_file_too_large PASSED                     [ 83%]
+tests/test_app.py::test_cors_origins_and_no_wildcard PASSED              [100%]
+
+======================== 6 passed, 1 warning in 13.53s ========================
+```
 
 ### Frontend (React + Vite)
 ```powershell
@@ -133,10 +143,22 @@ Defined in `.github/workflows/ci.yml` (runs on every `push` and `pull_request`):
 - Built with React, Vite, Tailwind CSS, and `framer-motion` in `frontend/`.
 - Sends `POST` requests to `import.meta.env.VITE_API_URL + "/detect"`.
 
-> **[PLACEHOLDER: Screenshot of desktop empty state]**
-> **[PLACEHOLDER: Screenshot of desktop loading state (scanning line)]**
-> **[PLACEHOLDER: Screenshot of desktop view with detected bounding boxes]**
-> **[PLACEHOLDER: Screenshot of 360px phone layout]**
+### Desktop (`1280×800`)
+
+#### Empty State
+![Desktop empty state (1280x800)](docs/screenshots/desktop-empty.png)
+
+#### Loading State (Scanning Line)
+![Desktop loading scanning-line state (1280x800)](docs/screenshots/desktop-loading.png)
+
+#### Detection Results (`Street Scene`)
+![Desktop Street Scene detection results (1280x800)](docs/screenshots/desktop-results.png)
+
+### Mobile (`360×800`)
+
+| Empty State | Loading (Scanning Line) | Detection Results (`Street Scene`) |
+| :---: | :---: | :---: |
+| ![Phone empty state (360x800)](docs/screenshots/phone-empty.png) | ![Phone loading scanning-line state (360x800)](docs/screenshots/phone-loading.png) | ![Phone Street Scene detection results (360x800)](docs/screenshots/phone-results.png) |
 
 ---
 
@@ -155,9 +177,10 @@ Defined in `.github/workflows/ci.yml` (runs on every `push` and `pull_request`):
 
 ## 10. Live Demo Link
 
-- **Hugging Face Docker Space:** `[PLACEHOLDER: https://huggingface.co/spaces/<your-username>/<space-name>]`
-- **API Swagger Docs:** `[PLACEHOLDER: https://<your-username>-<space-name>.hf.space/docs]`
-- **Frontend Deployment (if hosted separately):** `[PLACEHOLDER: https://<your-frontend-url>]`
+- **Live Frontend (Vision Lab UI):** https://web-production-c8bcf00f.up.railway.app
+- **Live Backend API:** https://api-production-ad821a3a.up.railway.app
+- **API Swagger Docs:** https://api-production-ad821a3a.up.railway.app/docs
+- **API Health Check:** https://api-production-ad821a3a.up.railway.app/health
 
 ---
 
