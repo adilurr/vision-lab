@@ -17,11 +17,13 @@ short_description: CPU FastAPI object detection service with torchvision
 - **What this project does:** Full-stack CPU-based object detection service using FastAPI + `torchvision` (`fasterrcnn_mobilenet_v3_large_fpn`) on the backend and React + Vite + Tailwind CSS (`Vision Lab`) on the frontend.
 - **Why it is built this way:** Uses free, open-source tools, CPU-only PyTorch wheels, containerization, automated CI, Prometheus/Grafana observability, and Terraform IaC.
 
-> **Measured Summary (Local CPU Verification)**
-> - Average CPU inference time (3 sample images): `1,970.75 ms` (`dog.jpg`: `1,204.67 ms`, `cat.jpg`: `1,868.57 ms`, `street.jpg`: `2,839.00 ms`)
+> **Measured Summary (Local CPU Verification — see [BENCHMARKS.md](BENCHMARKS.md))**
+> - Server startup + model load: `6.33 s` | `GET /health` (`n=100`, warmup `10`): `1.713 ms` median (`1.923 ms` p95)
+> - `POST /detect` CPU latency (`n=50`, warmup `5`): `sample.png` (`128x128`, `568 B`): `406.68 ms` median (`652.79 ms` p95); `cat.jpg` (`800x533`, `67,514 B`): `1441.25 ms` median (`2577.58 ms` p95); `street.jpg` (`800x483`, `130,237 B`): `1369.27 ms` median (`1784.74 ms` p95)
+> - Peak worker RSS (`PeakWorkingSetSize`): `728.34 MB`
 > - Container image size: `<!-- Pending local docker images measurement -->`
-> - Test suite result: `6 passed in 13.53s` (`python -m pytest -v`)
-> - Frontend production build (`npm run build`): `486 modules transformed, built in 12.49s`
+> - Test suite result: `6 passed, 1 warning in 15.90s` (`python -m pytest -v`)
+> - Frontend production build (`npm run build`): `486 modules transformed, built in 6.68s`
 
 ---
 
@@ -83,7 +85,7 @@ tests/test_app.py::test_detect_unsupported_image_format PASSED           [ 66%]
 tests/test_app.py::test_detect_file_too_large PASSED                     [ 83%]
 tests/test_app.py::test_cors_origins_and_no_wildcard PASSED              [100%]
 
-======================== 6 passed, 1 warning in 13.53s ========================
+======================== 6 passed, 1 warning in 15.90s ========================
 ```
 
 ### Frontend (React + Vite)
@@ -120,6 +122,7 @@ Defined in `.github/workflows/ci.yml` (runs on every `push` and `pull_request`):
 1. **`test` job:** Sets up Python 3.11, installs dependencies, and runs `pytest`.
 2. **`docker` job:** Builds the slim `python:3.11-slim` Docker image.
 3. **GHCR publish (`main` branch pushes only):** Logs into `ghcr.io` using GitHub's built-in `GITHUB_TOKEN` (`packages: write`) and pushes tagged images.
+4. **`terraform` job:** Installs Terraform (`hashicorp/setup-terraform@v3`) and runs `terraform -chdir=infra init -backend=false` and `terraform -chdir=infra validate` *(untested locally until CI runs because `terraform` is not installed on this host)*.
 
 > **[PLACEHOLDER: Screenshot of green GitHub Actions workflow run]**
 
@@ -153,6 +156,9 @@ Defined in `.github/workflows/ci.yml` (runs on every `push` and `pull_request`):
 
 #### Detection Results (`Street Scene`)
 ![Desktop Street Scene detection results (1280x800)](docs/screenshots/desktop-results.png)
+
+#### Live Local Browser Capture (`Street Scene`)
+![Live local browser detection capture (Street Scene)](docs/detection-live.png)
 
 ### Mobile (`360×800`)
 
