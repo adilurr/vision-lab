@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default dark Vision Lab tokens */
+:root {
+  --lab-bg: #07090f;
+  --lab-surface: rgba(15, 20, 32, 0.72);
+  --lab-surface-solid: #0f1420;
+  --lab-border: rgba(148, 163, 184, 0.18);
+  --lab-text: #f1f5f9;
+  --lab-muted: #94a3b8;
+  --lab-cyan: #22d3ee;
+  --lab-cyan-dim: rgba(34, 211, 238, 0.14);
+  --lab-violet: #8b5cf6;
+  --lab-violet-dim: rgba(139, 92, 246, 0.16);
+  --lab-success: #34d399;
+  --lab-danger: #fb7185;
+  --lab-grid-line: rgba(148, 163, 184, 0.06);
+  --lab-glow-a: rgba(34, 211, 238, 0.08);
+  --lab-glow-b: rgba(139, 92, 246, 0.09);
+  --lab-shadow: 0 12px 40px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* Ephemeral light Vision Lab tokens (in-memory toggle only, never persisted) */
+.theme-light {
+  --lab-bg: #f4f7fb;
+  --lab-surface: rgba(255, 255, 255, 0.88);
+  --lab-surface-solid: #ffffff;
+  --lab-border: rgba(15, 23, 42, 0.14);
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+  --lab-cyan: #0e7490;
+  --lab-cyan-dim: rgba(14, 116, 144, 0.12);
+  --lab-violet: #6d28d9;
+  --lab-violet-dim: rgba(109, 40, 217, 0.1);
+  --lab-success: #047857;
+  --lab-danger: #be123c;
+  --lab-grid-line: rgba(15, 23, 42, 0.05);
+  --lab-glow-a: rgba(14, 116, 144, 0.07);
+  --lab-glow-b: rgba(109, 40, 217, 0.07);
+  --lab-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.16);
+}
+
+/* Lab workbench shell background with subtle 28px grid + faint corner glow. */
+.lab-shell {
+  min-height: 100vh;
+  background-color: var(--lab-bg);
+  color: var(--lab-text);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--lab-glow-a), transparent 36%),
+    radial-gradient(circle at 88% 12%, var(--lab-glow-b), transparent 38%),
+    linear-gradient(to right, var(--lab-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lab-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Reusable translucent glass panel with soft border. */
+.glass-panel {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Animated dashed border for the upload drop zone. */
+@keyframes dashMarch {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.dropzone-dash-idle {
+  animation: dashMarch 2.4s linear infinite;
+}
+
+.dropzone-dash-active {
+  animation: dashMarch 0.65s linear infinite;
+}
+
+/* Smooth fade-in when a new image preview mounts. */
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preview-fade-in {
+  animation: previewFadeIn 220ms ease-out both;
+}
+
+/* Honor user OS preference for reduced motion across transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

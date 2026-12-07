@@ -1,0 +1,10 @@
+# Scrape metrics every 5 seconds so local graphs update quickly.
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Scrape the FastAPI app's /metrics endpoint using the Docker Compose service name.
+  - job_name: "fastapi-app"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["app:8000"]

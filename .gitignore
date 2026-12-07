@@ -1,0 +1,23 @@
+# Local IDE installation folder sitting alongside the project workspace
+Antigravity IDE/
+
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies, build output, and local environment files
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Terraform local cache and state files
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform.lock.hcl
+
+# OS metadata
+.DS_Store
+Thumbs.db
