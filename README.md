@@ -32,7 +32,6 @@ Full-stack CPU object detection web service built with FastAPI, PyTorch/`torchvi
 - **Peak worker memory (`PeakWorkingSetSize`):** `453.97 MB` baseline -> `575.95 MB` (small) -> `680.81 MB` (medium) -> `728.34 MB` (large)
 - **Test suite (`pytest -v`):** `6 passed, 1 warning in 15.90s`
 - **Frontend build (`npm run build`):** `486 modules transformed`, built in `6.68s`
-- **Docker image size & Grafana stack:** Not measured locally (Docker is not installed on the benchmark host; see [BENCHMARKS.md](BENCHMARKS.md)).
 
 ---
 
@@ -87,6 +86,8 @@ Defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 3. **`terraform`:** Runs `terraform -chdir=infra init -backend=false` and `terraform -chdir=infra validate` *(untested locally until CI runs because `terraform` is not installed on this host)*.
 
 Latest observed `main` workflow run: https://github.com/adilurr/vision-lab/actions/workflows/ci.yml
+
+> **[PLACEHOLDER: Screenshot of green GitHub Actions workflow run]**
 
 ---
 

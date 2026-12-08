@@ -72,8 +72,17 @@ jobs:
         with:
           context: .
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          load: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      # Pull the pushed image back on main so `docker image ls` prints its size.
+      - name: Pull pushed image for size inspection
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker pull ghcr.io/${{ github.repository }}:latest
+
+      - name: List Docker images
+        run: docker image ls
 
   # Job 3: Validate Terraform IaC in infra/ without creating cloud resources.
   terraform:
